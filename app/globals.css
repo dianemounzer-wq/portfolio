@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #faf8f4;
+  --surface-2: #f2eee7;
+  --ink: #121212;
+  --muted: #6b6b6b;
+  --border: #e8e4dc;
+  --accent: #b54a5c;
+  --accent-soft: rgba(181, 74, 92, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0e0e0e;
+    --surface-2: #1a1a1a;
+    --ink: #f2efe9;
+    --muted: #9a9a9a;
+    --border: #2a2a2a;
+    --accent: #d36578;
+    --accent-soft: rgba(211, 101, 120, 0.18);
+  }
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform 600ms var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hairline {
+  background: var(--border);
+  height: 1px;
+  width: 100%;
+}
